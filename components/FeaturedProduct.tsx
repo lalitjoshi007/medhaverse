@@ -15,31 +15,30 @@ export default function FeaturedProduct() {
 
   return (
     <section id="product" className="relative bg-black">
-      {/* Tall opening title band */}
-      <div className="relative px-6 pt-24 md:pt-32 pb-10 md:pb-14 max-w-[1440px] mx-auto">
-        <div className="flex flex-wrap items-center gap-3 mb-5">
+      <div className="relative px-6 pt-16 md:pt-28 pb-6 md:pb-12 max-w-[1440px] mx-auto">
+        <div className="flex flex-wrap items-center gap-3 mb-4">
           <p className="type-eyebrow mb-0">Our product</p>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-[#F43F5E]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#F43F5E]" />
             Live
           </span>
         </div>
-        <h2 className="type-section text-[clamp(2.5rem,8vw,6.5rem)] text-white leading-[0.9]">
+        <h2 className="type-section text-[clamp(2rem,7vw,6.5rem)] text-white leading-[0.9]">
           Bake My Trip
         </h2>
-        <p className="mt-5 max-w-xl text-text-secondary text-base md:text-lg normal-case tracking-normal font-normal">
+        <p className="mt-4 max-w-xl text-text-secondary text-sm md:text-lg normal-case tracking-normal font-normal">
           The web app we ship and own — not a client site.
         </p>
       </div>
 
-      {/* Sticky stage */}
+      {/* Mobile: compact stack · Desktop: sticky stage */}
       <div className="relative lg:grid lg:grid-cols-12 lg:min-h-[140vh]">
-        <div className="lg:col-span-7 relative lg:sticky lg:top-0 lg:h-[100svh] overflow-hidden">
+        <div className="lg:col-span-7 relative lg:sticky lg:top-0 lg:h-[100svh] overflow-hidden px-6 lg:px-0 mb-6 lg:mb-0">
           <a
             href={item.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative block h-[56vw] min-h-[320px] max-h-[520px] lg:h-full lg:max-h-none lg:min-h-0"
+            className="group relative block h-[42vw] min-h-[220px] max-h-[360px] lg:h-full lg:max-h-none lg:min-h-0 rounded-2xl lg:rounded-none overflow-hidden border border-white/10 lg:border-0"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-[#F43F5E]/35 via-[#12080c] to-black" />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_40%_30%,rgba(244,63,94,0.35),transparent_55%)]" />
@@ -71,10 +70,10 @@ export default function FeaturedProduct() {
           </a>
         </div>
 
-        <div className="lg:col-span-5 px-6 md:px-10 lg:px-14 py-14 lg:py-28 flex flex-col justify-center gap-16 md:gap-24">
+        <div className="lg:col-span-5 px-6 md:px-10 lg:px-14 py-6 lg:py-28 flex flex-col justify-center gap-8 lg:gap-20 pb-14 lg:pb-28">
           <div>
-            <p className="text-sm font-medium text-[#F43F5E] mb-4 tracking-wide">{item.tagline}</p>
-            <p className="text-white/75 text-lg md:text-xl leading-relaxed">{item.description}</p>
+            <p className="text-sm font-medium text-[#F43F5E] mb-3 tracking-wide">{item.tagline}</p>
+            <p className="text-white/75 text-base md:text-xl leading-relaxed">{item.description}</p>
           </div>
 
           {item.features && (
@@ -82,7 +81,7 @@ export default function FeaturedProduct() {
               {item.features.map((f) => (
                 <li
                   key={f}
-                  className="flex items-center gap-4 py-5 border-b border-white/10 text-base text-white/85"
+                  className="flex items-center gap-3 py-3.5 lg:py-5 border-b border-white/10 text-sm md:text-base text-white/85"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-[#F43F5E] shrink-0" />
                   {f}
@@ -96,7 +95,7 @@ export default function FeaturedProduct() {
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#F43F5E] text-white font-semibold text-sm tracking-wide hover:bg-[#e11d48] transition-colors"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#F43F5E] text-white font-semibold text-sm tracking-wide hover:bg-[#e11d48] transition-colors"
             >
               Open Bake My Trip
               <span aria-hidden>→</span>

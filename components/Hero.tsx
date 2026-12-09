@@ -90,7 +90,7 @@ export default function Hero() {
     <>
       <section
         ref={rootRef}
-        className="relative h-[155vh] md:h-[165vh]"
+        className="relative h-[115vh] md:h-[150vh] lg:h-[165vh]"
         aria-label="Medhaverse opening"
       >
         <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-black">

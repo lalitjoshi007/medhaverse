@@ -91,7 +91,7 @@ export default function About() {
   return (
     <section id="about" className="relative overflow-hidden">
       {/* Scene 1 — centered manifesto */}
-      <div className="relative min-h-[85svh] flex flex-col items-center justify-center px-6 py-24 text-center">
+      <div className="relative min-h-0 md:min-h-[75svh] flex flex-col items-center justify-center px-6 py-16 md:py-24 text-center">
         <div
           className="absolute inset-0 pointer-events-none"
           style={{

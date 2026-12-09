@@ -7,7 +7,7 @@ const CONTACT_EMAIL = "medhaverse.4.u@gmail.com";
 /** Leonardo closing frame — oversized type, one CTA, atmospheric void. */
 export default function CTA() {
   return (
-    <section id="cta" className="relative min-h-[90svh] flex items-center overflow-hidden px-6 py-24">
+    <section id="cta" className="relative min-h-0 md:min-h-[70svh] flex items-center overflow-hidden px-6 py-16 md:py-24">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
