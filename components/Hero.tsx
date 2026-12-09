@@ -1,94 +1,190 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useEnterMedhaverse } from "@/context/EnterMedhaverseContext";
+import EnterMedhaverseButton from "./EnterMedhaverseButton";
+import { useReducedMotion } from "./motion/useReducedMotion";
+import { isDemoMode } from "@/lib/demoMode";
 
-const CONTACT_EMAIL = "medhaverse.4.u@gmail.com";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
+/**
+ * Evolute-style opening: living figure + layered brand.
+ * Robot breathes, LEDs pulse, ambient haze drifts — feels alive.
+ */
 export default function Hero() {
+  const rootRef = useRef<HTMLElement>(null);
+  const logoRef = useRef<HTMLParagraphElement>(null);
+  const visualRef = useRef<HTMLDivElement>(null);
+  const figureRef = useRef<HTMLDivElement>(null);
+  const scrollHintRef = useRef<HTMLDivElement>(null);
+  const afterRef = useRef<HTMLElement>(null);
+  const { play } = useEnterMedhaverse();
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (reduced) return;
+    let destroyed = false;
+    let ctx: { revert: () => void } | undefined;
+    let cleanupMove: (() => void) | undefined;
+
+    const run = async () => {
+      const gsap = (await import("gsap")).default;
+      const ScrollTrigger = (await import("gsap/ScrollTrigger")).default;
+      gsap.registerPlugin(ScrollTrigger);
+      if (destroyed) return;
+
+      ctx = gsap.context(() => {
+        gsap.to(figureRef.current, {
+          y: -10,
+          duration: 3.6,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: -1,
+        });
+        gsap.to(figureRef.current, {
+          scale: 1.025,
+          duration: 4.8,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: -1,
+        });
+
+        const journey = gsap.timeline({
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.4,
+          },
+        });
+
+        journey
+          .to(visualRef.current, { scale: 1.28, ease: "none", duration: 1 }, 0)
+          .to(logoRef.current, { scale: 0.9, y: -36, ease: "none", duration: 1 }, 0)
+          .to(scrollHintRef.current, { autoAlpha: 0, duration: 0.2 }, 0);
+      }, rootRef);
+
+      const onMove = (e: MouseEvent) => {
+        if (!figureRef.current) return;
+        const x = (e.clientX / window.innerWidth - 0.5) * 16;
+        const y = (e.clientY / window.innerHeight - 0.5) * 8;
+        figureRef.current.style.translate = `${x}px ${y}px`;
+      };
+      window.addEventListener("mousemove", onMove, { passive: true });
+      cleanupMove = () => window.removeEventListener("mousemove", onMove);
+    };
+
+    run();
+
+    return () => {
+      destroyed = true;
+      ctx?.revert();
+      cleanupMove?.();
+    };
+  }, [reduced]);
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-6 pt-[80px]">
-      {/* Data rings around hero */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-          className="absolute w-[min(90vw,700px)] h-[min(90vw,700px)] border border-ai-cyan/20 rounded-full"
-        />
-        <motion.div
-          animate={{ rotate: -360 }}
-          transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
-          className="absolute w-[min(70vw,500px)] h-[min(70vw,500px)] border border-energy-glow/25 rounded-full"
-        />
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
-          className="absolute w-[min(50vw,360px)] h-[min(50vw,360px)] border border-nebula-blue/30 rounded-full"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.05, 1], opacity: [0.3, 0.5, 0.3] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute w-64 h-64 rounded-full bg-ai-cyan/10 blur-3xl"
-        />
-      </div>
-
-      <div className="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center justify-center py-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-ai-cyan/40 text-ai-cyan text-xs font-bold uppercase tracking-widest mb-6 sm:mb-8"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ai-cyan opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-ai-cyan" />
-          </span>
-          A Universe of Intelligence
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="text-[2.75rem] sm:text-[3.25rem] md:text-[56px] lg:text-[64px] font-bold tracking-tight mb-6 sm:mb-8 leading-[1.1]"
-        >
-          <span className="bg-gradient-to-r from-white via-ai-cyan to-energy-glow bg-clip-text text-transparent">
-            Medhaverse
-          </span>
-          <br />
-          <span className="bg-gradient-to-b from-white/95 to-slate-400 bg-clip-text text-transparent">
-            The Universe of Intelligence
-          </span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="text-lg md:text-xl text-slate-400 mb-10 sm:mb-12 max-w-2xl mx-auto leading-relaxed"
-        >
-          Building intelligent SaaS systems where technology meets infinite possibilities.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex justify-center"
-        >
-          <motion.div
-            whileHover={{ scale: 1.05, boxShadow: "0 0 40px rgba(167,139,250,0.4)" }}
-            whileTap={{ scale: 0.98 }}
+    <>
+      <section
+        ref={rootRef}
+        className="relative h-[155vh] md:h-[165vh]"
+        aria-label="Medhaverse opening"
+      >
+        <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-black">
+          <div
+            ref={visualRef}
+            className="absolute inset-0 z-0 origin-center will-change-transform"
           >
-            <a
-              href={`mailto:${CONTACT_EMAIL}?subject=Start%20Building%20-%20Medhaverse`}
-              className="inline-flex w-full sm:w-auto justify-center px-8 py-4 glass border border-energy-glow/50 text-white font-bold rounded-full hover:border-energy-glow transition-colors"
-              style={{ boxShadow: "0 0 20px rgba(167,139,250,0.2)" }}
+            {/* Living figure stage */}
+            <div
+              ref={figureRef}
+              className="absolute inset-[-4%] will-change-transform transition-[translate] duration-300 ease-out"
             >
-              Start Building
+              <Image
+                src={`${basePath}/hero/medhaverse-cinematic.jpg`}
+                alt=""
+                fill
+                priority
+                unoptimized
+                className="object-cover object-[center_18%] md:object-[center_22%] hero-figure-alive"
+                sizes="100vw"
+              />
+            </div>
+
+            {/* Amber “LED / energy” pulses — robot doing work */}
+            {!reduced && (
+              <>
+                <span className="hero-led hero-led-a" aria-hidden />
+                <span className="hero-led hero-led-b" aria-hidden />
+                <span className="hero-led hero-led-c" aria-hidden />
+                <span className="hero-scan" aria-hidden />
+                <span className="hero-haze" aria-hidden />
+              </>
+            )}
+
+            {/* Light vignette — keep figure readable, not crushed to black */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/75 pointer-events-none" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(0,0,0,0.35)_100%)] pointer-events-none" />
+          </div>
+
+          {/* Layered brand — evolute style depth */}
+          <div className="relative z-10 h-full w-full flex flex-col items-center justify-center px-6 pointer-events-none">
+            <p className="mb-4 text-[11px] uppercase tracking-[0.35em] text-white/50">
+              Intelligence · Beyond boundaries
+            </p>
+            <p
+              ref={logoRef}
+              className="type-display text-fluid-brand text-white text-center pr-1 will-change-transform drop-shadow-[0_12px_48px_rgba(0,0,0,0.75)]"
+            >
+              Medhaverse
+            </p>
+            <p className="mt-5 max-w-md text-center text-sm md:text-base text-white/55 normal-case tracking-normal font-normal">
+              Ancient wisdom. Artificial intelligence. One living system.
+            </p>
+          </div>
+
+          <div
+            ref={scrollHintRef}
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-white/40 pointer-events-none"
+          >
+            <span className="text-[10px] uppercase tracking-[0.35em]">Scroll</span>
+            <span className="w-px h-10 bg-gradient-to-b from-white/40 to-transparent animate-scroll-hint" />
+          </div>
+        </div>
+      </section>
+
+      <section ref={afterRef} className="relative z-10 -mt-[4vh] px-6 pb-16 md:pb-20">
+        <div className="max-w-3xl mx-auto">
+          <h1 className="type-section text-fluid-3xl text-white mb-4 max-w-2xl">
+            Intelligence Beyond{" "}
+            <span className="text-primary">Boundaries.</span>
+          </h1>
+          <p className="text-[15px] md:text-lg text-text-secondary max-w-lg leading-relaxed mb-8 font-normal tracking-normal normal-case">
+            Where ancient wisdom meets artificial intelligence to engineer the future.
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            {isDemoMode ? (
+              <Link
+                href="/verse"
+                className="inline-flex items-center px-5 py-2.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-white/90 transition-colors"
+              >
+                Explore Medhaverse
+              </Link>
+            ) : (
+              <EnterMedhaverseButton onClick={play} size="sm" />
+            )}
+            <a
+              href="#product"
+              className="inline-flex items-center px-5 py-2.5 rounded-full border border-white/15 text-white text-sm font-medium hover:border-[#F43F5E]/50 transition-colors"
+            >
+              Bake My Trip →
             </a>
-          </motion.div>
-        </motion.div>
-      </div>
-    </section>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

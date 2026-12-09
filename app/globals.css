@@ -3,21 +3,45 @@
 @tailwind utilities;
 
 :root {
-  --space-black: #020617;
-  --galaxy-purple: #6D28D9;
-  --nebula-blue: #2563EB;
-  --ai-cyan: #22D3EE;
-  --energy-glow: #A78BFA;
-  --primary: #5247e6;
-  --accent: #facc15;
-  --background-dark: #020617;
-  --cosmic-blue: #1a1935;
-  --glow-violet: #8b5cf6;
+  /* Leonardo-adjacent royal: pure black, cool periwinkle, muted champagne */
+  --space-black: #000000;
+  --secondary-bg: #0a0a0a;
+  --primary: #7c8cff;
+  --cosmic-purple: #9aa8ff;
+  --premium-gold: #c4a574;
+  --text-primary: #ffffff;
+  --text-secondary: #8b8b93;
+  --galaxy-purple: #7c8cff;
+  --nebula-blue: #7c8cff;
+  --ai-cyan: #9aa8ff;
+  --energy-glow: #9aa8ff;
+  --accent: #c4a574;
+  --background-dark: #000000;
+  --cosmic-blue: #0a0a0a;
+  --glow-violet: #7c8cff;
+  --surface: #111114;
+  --border-subtle: rgba(255, 255, 255, 0.08);
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
@@ -25,62 +49,77 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: #000;
+  color: #fff;
+  letter-spacing: -0.01em;
 }
 
-/* GPU-friendly layers for smooth animations */
 .smooth-layer {
   transform: translateZ(0);
   backface-visibility: hidden;
-  will-change: transform;
 }
 
-/* Mandala / dot pattern */
-.mandala-bg {
-  background-image: radial-gradient(
-      circle at center,
-      rgba(82, 71, 230, 0.12) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      circle at 20% 80%,
-      rgba(139, 92, 246, 0.08) 0%,
-      transparent 50%
-    );
+/* Quiet royal atmosphere — no neon haze */
+.atmosphere {
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -15%, rgba(124, 140, 255, 0.12), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 85% 70%, rgba(124, 140, 255, 0.04), transparent 50%);
 }
 
-/* Subtle Sanskrit-inspired grid (geometric) */
-.mandala-pattern {
-  background-image: 
-    radial-gradient(circle at 25% 25%, rgba(82, 71, 230, 0.06) 0%, transparent 50%),
-    radial-gradient(circle at 75% 75%, rgba(139, 92, 246, 0.06) 0%, transparent 50%);
-  background-size: 60px 60px;
+.sacred-geometry {
+  background-image:
+    radial-gradient(circle at 50% 40%, rgba(124, 140, 255, 0.05) 0%, transparent 55%);
 }
 
-/* Glassmorphism */
 .glass {
-  @apply bg-white/5 dark:bg-white/5 backdrop-blur-xl border border-white/10;
+  @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08];
 }
 
 .glass-card {
-  @apply bg-slate-800/40 backdrop-blur-md border border-slate-700/50;
+  @apply bg-[#0a0a0a]/90 backdrop-blur-md border border-white/[0.08];
 }
 
-/* Glow utilities */
 .glow-primary {
-  box-shadow: 0 0 30px rgba(82, 71, 230, 0.35);
+  box-shadow: 0 0 40px rgba(124, 140, 255, 0.18);
 }
 
-.glow-accent {
-  box-shadow: 0 0 20px rgba(250, 204, 21, 0.25);
+.glow-gold {
+  box-shadow: 0 0 24px rgba(196, 165, 116, 0.15);
 }
 
-/* Selection */
+/* Leonardo-like display type */
+.type-display {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  overflow: visible;
+}
+
+.type-section {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.type-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--premium-gold);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
 ::selection {
-  background-color: rgba(82, 71, 230, 0.3);
-  color: var(--primary);
+  background-color: rgba(124, 140, 255, 0.35);
+  color: #fff;
 }
 
-/* Custom cursor (only for fine pointer) – hide default on html and all descendants so it doesn’t reappear on buttons/links */
 @media (pointer: fine) {
   html.cursor-effects-active,
   html.cursor-effects-active * {
@@ -88,35 +127,44 @@ body {
   }
 }
 
-/* Sections clear fixed navbar when scrolled into view */
 section[id] {
   scroll-margin-top: 5.5rem;
 }
 
-/* Respect reduced motion preference (smooth scroll only) */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-/* Twinkle for Medha Hindi hover stars */
 @keyframes medha-star-twinkle {
-  0%, 100% { opacity: 0.85; transform: scale(1); filter: brightness(1); }
-  50% { opacity: 1; transform: scale(1.15); filter: brightness(1.3); }
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
 }
 .animate-medha-star-twinkle {
   animation: medha-star-twinkle 1.8s ease-in-out infinite;
 }
 
-/* Enter Medhaverse – welcome text */
 @keyframes welcome-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 @keyframes welcome-sparkle {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.2); }
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
 }
 .welcome-float {
   animation: welcome-float 4s ease-in-out infinite;
@@ -125,56 +173,198 @@ section[id] {
   animation: welcome-sparkle 1.5s ease-in-out infinite;
 }
 
-/* Enter Medhaverse – Hindu mythology inspired glowing button */
+/* Clean royal CTA — not neon gold spam */
 @keyframes enter-btn-glow {
-  0%, 100% {
-    box-shadow:
-      0 0 20px rgba(245, 158, 11, 0.5),
-      0 0 40px rgba(251, 191, 36, 0.25),
-      0 0 60px rgba(139, 92, 246, 0.15),
-      inset 0 0 20px rgba(251, 191, 36, 0.08);
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 28px rgba(124, 140, 255, 0.22);
   }
   50% {
-    box-shadow:
-      0 0 28px rgba(245, 158, 11, 0.65),
-      0 0 50px rgba(251, 191, 36, 0.35),
-      0 0 80px rgba(139, 92, 246, 0.2),
-      inset 0 0 24px rgba(251, 191, 36, 0.12);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0 36px rgba(124, 140, 255, 0.32);
   }
 }
 @keyframes enter-btn-shine {
-  0% { opacity: 0.6; transform: translateX(-100%); }
-  50% { opacity: 1; }
-  100% { opacity: 0.6; transform: translateX(100%); }
+  0% {
+    opacity: 0.4;
+    transform: translateX(-100%);
+  }
+  100% {
+    opacity: 0.4;
+    transform: translateX(100%);
+  }
 }
 .enter-medhaverse-btn {
-  background: linear-gradient(
-    135deg,
-    rgba(180, 83, 9, 0.9) 0%,
-    rgba(139, 92, 246, 0.85) 50%,
-    rgba(120, 53, 15, 0.9) 100%
-  );
-  border: 1px solid rgba(251, 191, 36, 0.5);
+  background: linear-gradient(135deg, #1a1a22 0%, #2a2a38 45%, #1a1a22 100%);
+  border: 1px solid rgba(124, 140, 255, 0.35);
   color: white;
-  animation: enter-btn-glow 2.5s ease-in-out infinite;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  animation: enter-btn-glow 3s ease-in-out infinite;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
 }
 .enter-medhaverse-btn:hover {
-  border-color: rgba(251, 191, 36, 0.8);
-  box-shadow:
-    0 0 35px rgba(245, 158, 11, 0.7),
-    0 0 60px rgba(251, 191, 36, 0.4),
-    0 0 90px rgba(139, 92, 246, 0.25);
+  border-color: rgba(124, 140, 255, 0.65);
+  background: linear-gradient(135deg, #22222e 0%, #343448 50%, #22222e 100%);
 }
 .animate-enter-btn-shine {
-  animation: enter-btn-shine 3s ease-in-out infinite;
+  animation: enter-btn-shine 3.5s ease-in-out infinite;
 }
+
+@keyframes scroll-hint {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+}
+.animate-scroll-hint {
+  animation: scroll-hint 2.2s ease-in-out infinite;
+}
+
+/* Living hero figure — subtle energy like a working robot */
+.hero-figure-alive {
+  filter: brightness(1.05) contrast(1.05);
+  animation: hero-figure-glow 5s ease-in-out infinite;
+}
+@keyframes hero-figure-glow {
+  0%,
+  100% {
+    filter: brightness(1.02) contrast(1.05);
+  }
+  50% {
+    filter: brightness(1.12) contrast(1.08);
+  }
+}
+
+.hero-led {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 2;
+  animation: hero-led-pulse 2.2s ease-in-out infinite;
+}
+.hero-led-a {
+  top: 34%;
+  left: 42%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.35), transparent 70%);
+  animation-delay: 0s;
+}
+.hero-led-b {
+  top: 34%;
+  left: calc(50% + 20px);
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.28), transparent 70%);
+  animation-delay: 0.45s;
+}
+.hero-led-c {
+  top: 48%;
+  left: 50%;
+  width: 14px;
+  height: 90px;
+  margin-left: -7px;
+  background: linear-gradient(
+    180deg,
+    rgba(245, 158, 11, 0.05),
+    rgba(245, 158, 11, 0.55),
+    rgba(245, 158, 11, 0.05)
+  );
+  box-shadow: 0 0 28px 6px rgba(245, 158, 11, 0.35);
+  animation-delay: 0.8s;
+}
+@keyframes hero-led-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.08);
+  }
+}
+
+.hero-scan {
+  position: absolute;
+  inset: 18% 28% 28% 28%;
+  border: 1px solid rgba(124, 140, 255, 0.12);
+  border-radius: 40% 40% 35% 35%;
+  pointer-events: none;
+  z-index: 2;
+  animation: hero-scan-breathe 4s ease-in-out infinite;
+}
+@keyframes hero-scan-breathe {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.03);
+  }
+}
+
+.hero-haze {
+  position: absolute;
+  inset: -10%;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    rgba(124, 140, 255, 0.14),
+    transparent 55%
+  );
+  pointer-events: none;
+  z-index: 1;
+  animation: hero-haze-drift 8s ease-in-out infinite;
+}
+@keyframes hero-haze-drift {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translate3d(-2%, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate3d(2%, -2%, 0) scale(1.05);
+  }
+}
+
+/* Horizontal Leonardo-style gallery rails */
+.snap-x {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+.snap-x::-webkit-scrollbar {
+  height: 4px;
+}
+.snap-x::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .enter-medhaverse-btn {
     animation: none;
-    box-shadow: 0 0 25px rgba(245, 158, 11, 0.5);
   }
-  .animate-enter-btn-shine {
+  .animate-enter-btn-shine,
+  .animate-medha-star-twinkle,
+  .welcome-float,
+  .welcome-sparkle,
+  .animate-scroll-hint,
+  .hero-figure-alive,
+  .hero-led,
+  .hero-scan,
+  .hero-haze {
     animation: none;
   }
 }

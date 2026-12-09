@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { useState } from "react";
-import ScrollReveal from "./ScrollReveal";
+import TextReveal from "./motion/TextReveal";
+import ScrollSection from "./motion/ScrollSection";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const getImageSrc = (path: string) => (path ? `${basePath}${path}` : "");
@@ -42,100 +42,63 @@ function FounderAvatar({
   const src = getImageSrc(imagePath || "");
 
   return (
-    <motion.div
-      initial={{ scale: 0.9, opacity: 0 }}
-      whileInView={{ scale: 1, opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ type: "spring", stiffness: 300, damping: 24 }}
-      className="relative w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden bg-primary/20 border-2 border-primary/40 flex items-center justify-center shrink-0 mx-auto"
-    >
+    <div className="relative w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden bg-primary/15 border border-white/15 flex items-center justify-center shrink-0">
       {showPhoto ? (
         <Image
           src={src}
           alt={name}
-          width={192}
-          height={192}
+          width={176}
+          height={176}
           unoptimized
           className="w-full h-full object-cover"
           onError={() => setImgError(true)}
         />
       ) : (
-        <span className="text-4xl md:text-5xl font-bold text-primary/80">
-          {initials}
-        </span>
+        <span className="text-4xl font-bold text-cosmic-purple/80">{initials}</span>
       )}
-    </motion.div>
+    </div>
   );
 }
 
-const itemUp = {
-  initial: { y: 20, opacity: 0 },
-  whileInView: { y: 0, opacity: 1 },
-  viewport: { once: true },
-  transition: { duration: 0.4 },
-};
-
 export default function MeetFounders() {
-  return (
-    <section id="founders" className="py-24 md:py-32 px-6 bg-cosmic-blue/20 border-t border-slate-800/50 overflow-hidden">
-      <div className="max-w-[1440px] mx-auto">
-        <ScrollReveal className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
-            Meet the Founders
-          </h2>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            The minds behind Medhaverse—uniting vision and technology to build the
-            future of intelligence.
-          </p>
-        </ScrollReveal>
+  const visible = founders.filter((f) => !f.hidden);
 
-        {/* Mobile: horizontal scroll with "more founder" hint. Desktop: grid */}
-        <div className="relative">
-          {founders.filter((f) => !(f as { hidden?: boolean }).hidden).length > 1 && (
-            <>
-              <div className="md:hidden absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none bg-gradient-to-l from-cosmic-blue/20 to-transparent" aria-hidden />
-              <p className="md:hidden text-center text-slate-500 text-sm mb-4">
-                Swipe to see both founders →
-              </p>
-            </>
-          )}
-          <div className="md:grid md:grid-cols-2 md:gap-8 lg:gap-12 md:max-w-4xl md:mx-auto flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 -mx-6 px-6 md:overflow-visible md:pb-0 md:mx-0 md:px-0">
-          {founders.filter((f) => !(f as { hidden?: boolean }).hidden).map((founder, i) => (
-            <ScrollReveal key={founder.name} delay={i * 0.1} className="shrink-0 w-[85vw] min-w-[85vw] sm:w-80 sm:min-w-80 md:w-auto md:min-w-0 snap-center">
-              <motion.article
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="p-8 md:p-10 rounded-3xl glass-card border border-slate-700/50 text-center flex flex-col items-center hover:border-primary/30 transition-colors h-full"
-                style={{
-                  boxShadow: "0 25px 50px -12px rgba(0,0,0,0.35), 0 0 0 1px rgba(82, 71, 230, 0.08)",
-                }}
-              >
+  return (
+    <section id="founders" className="relative py-24 md:py-32 px-6 overflow-hidden">
+      <div className="max-w-[1440px] mx-auto">
+        <ScrollSection className="mb-12 md:mb-16 max-w-2xl">
+          <p className="text-premium-gold text-xs font-semibold uppercase tracking-[0.28em] mb-4">
+            Leadership
+          </p>
+          <TextReveal as="h2" className="text-fluid-3xl font-bold tracking-tight text-white mb-4">
+            Meet the minds behind Medhaverse
+          </TextReveal>
+          <p className="text-text-secondary text-lg">
+            Uniting vision and technology to build the future of intelligence.
+          </p>
+        </ScrollSection>
+
+        <div className="grid gap-10">
+          {visible.map((founder) => (
+            <ScrollSection key={founder.name}>
+              <div className="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-12 p-8 md:p-10 rounded-2xl border border-white/10 bg-secondary-bg/60">
                 <FounderAvatar
                   imagePath={founder.image}
                   initials={founder.initials}
                   name={founder.name}
                 />
-                <motion.span
-                  {...itemUp}
-                  className="inline-block mt-6 px-3 py-1 rounded-full bg-primary/20 text-primary text-xs font-bold uppercase tracking-widest mb-3"
-                >
-                  {founder.role}
-                </motion.span>
-                <motion.h3 {...itemUp} className="text-2xl font-bold text-white mb-2">
-                  {founder.name}
-                </motion.h3>
-                <motion.p
-                  {...itemUp}
-                  className="text-slate-400 leading-relaxed"
-                >
-                  {founder.description}
-                </motion.p>
-              </motion.article>
-            </ScrollReveal>
+                <div className="text-center md:text-left">
+                  <h3 className="text-2xl font-bold text-white mb-1">{founder.name}</h3>
+                  <p className="text-premium-gold text-sm font-medium tracking-wide mb-4">
+                    {founder.role}
+                  </p>
+                  <p className="text-text-secondary leading-relaxed max-w-2xl">
+                    {founder.description}
+                  </p>
+                </div>
+              </div>
+            </ScrollSection>
           ))}
-          </div>
         </div>
       </div>
     </section>

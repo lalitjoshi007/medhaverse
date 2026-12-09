@@ -107,7 +107,7 @@ export default function VersePage() {
 
             {/* Planets on orbit path — symmetric: left (180°) and right (0°) */}
             {verseWork.map((work, i) => {
-              const angleDeg = i === 0 ? 180 : 0;
+              const angleDeg = (i / verseWork.length) * 360 - 90;
               const leftPct = 50 + 42 * Math.cos((angleDeg * Math.PI) / 180);
               const topPct = 50 + 42 * Math.sin((angleDeg * Math.PI) / 180);
               return (
